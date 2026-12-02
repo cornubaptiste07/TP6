@@ -63,6 +63,10 @@ public class TicketMachine {
 	 * @throws IllegalArgumentException if amount is not positive
 	 */
 	public void insertMoney(int amount) {
+		// S9 : on ne peut pas insérer un montant négatif (ni nul)
+		if (amount <= 0) {
+			throw new IllegalArgumentException("Amount must be positive");
+		}
 		balance = balance + amount;
 	}
 
@@ -72,16 +76,26 @@ public class TicketMachine {
 	 * @return the balance
 	 */
 	public int refund() {
-		System.out.println("Je vous rends : " + balance + " centimes");
-		return balance;
+		int montantRendu = balance; // S7 : on rend toute la balance
+		balance = 0; // S8 : la balance est remise à zéro
+		System.out.println("Je vous rends : " + montantRendu + " centimes");
+		return montantRendu;
 	}
 
 	/**
-	 * Print a ticket. Update the total collected and reduce the balance 
+	 * Print a ticket. Update the total collected and reduce the balance
 	 *
 	 * @return vrai si le ticket a été imprimé, faux sinon
 	 */
 	public boolean printTicket() {
+		// S3 : on n'imprime pas si le montant inséré est insuffisant
+		if (balance < price) {
+			return false;
+		}
+		// S5 : la balance est décrémentée du prix du ticket
+		balance = balance - price;
+		// S6 : le montant collecté est mis à jour au moment de l'impression
+		total = total + price;
 		// Simulate the printing of a ticket.
 		System.out.println("##################");
 		System.out.println("# The BlueJ Line");
